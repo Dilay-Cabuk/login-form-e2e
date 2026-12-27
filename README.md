@@ -1,16 +1,47 @@
-# React + Vite
+# Login Form E2E
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[English](#english) · [Türkçe](#türkçe)
 
-Currently, two official plugins are available:
+## English
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I built this React form during my Workintech training to practice client-side validation and end-to-end testing. The submit button stays disabled until the email and password are valid and the user accepts the terms. A valid submission displays a confirmation screen. The app has no backend and does not authenticate users.
 
-## React Compiler
+**Stack** · React, JavaScript, Vite, Cypress
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Türkçe
 
-## Expanding the ESLint configuration
+Workintech eğitimim sırasında React ile geliştirdiğim bu giriş formunda e-posta adresi ve şifre tarayıcıda doğrulanır. Kullanıcı geçerli bilgiler girip kullanım koşullarını kabul ettiğinde formu gönderebilir ve onay ekranını görebilir.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Proje, form doğrulama ve uçtan uca test pratiğine odaklanır. Backend bağlantısı veya gerçek kullanıcı kimlik doğrulaması içermez.
+
+**Teknolojiler** · React, JavaScript, Vite, Cypress
+
+## Run locally / Projeyi çalıştırma
+
+With Node.js and npm installed, run these commands from the project directory.  
+Node.js ve npm kuruluysa proje klasöründe şu komutları çalıştır.
+
+~~~bash
+npm ci
+npm run dev -- --port 5173 --strictPort
+~~~
+
+[http://localhost:5173/](http://localhost:5173/)
+
+## Cypress tests / Cypress testleri
+
+Keep the server running and open a second terminal in the project directory.  
+Geliştirme sunucusu açıkken proje klasöründe ikinci bir terminal aç.
+
+~~~bash
+npx cypress run --spec cypress/e2e/login.cy.js
+~~~
+
+[Login.jsx](src/components/Login.jsx) · [login.cy.js](cypress/e2e/login.cy.js)
+
+| Test case | Beklenen sonuç |
+| --- | --- |
+| Valid input and accepted terms → confirmation | Geçerli bilgilerle koşullar kabul edilip form gönderildiğinde onay ekranı açılır. |
+| Invalid email → one error, submit disabled | Geçersiz e-posta adresi için hata mesajı görünür ve form gönderilemez. |
+| Invalid email and password → two errors, submit disabled | E-posta ve şifre birlikte geçersizse iki hata mesajı görünür ve form gönderilemez. |
+| Unchecked terms → submit disabled | Kullanım koşulları kabul edilmezse gönderme düğmesi pasif kalır. |
